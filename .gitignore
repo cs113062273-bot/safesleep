@@ -21,6 +21,9 @@ data/*
 !data/.gitkeep
 !data/sources.csv
 !data/LABELING_GUIDE.md
+!data/snapshot/
+data/snapshot/*
+!data/snapshot/*.csv
 
 # Raw media anywhere in the repo
 *.mp4
@@ -29,9 +32,7 @@ data/*
 *.mkv
 
 # ---------- Models / training output ----------
-# Trained weights and run folders are reproducible, so they stay out of git.
-# To share one final model on purpose, force-add it:
-#   git add -f models/posture_v1/weights/best.pt
+# Trained weights and run folders stay out of Git. See README for recovery and evaluation.
 models/*
 !models/.gitkeep
 runs/
