@@ -4,7 +4,7 @@ from pathlib import Path
 import cv2
 import yaml
 
-SRC = Path(sys.argv[1] if len(sys.argv) > 1 else "data/raw/roboflow_infant")
+SRC = Path(sys.argv[1] if len(sys.argv) > 1 else "data/raw/roboflow_posture")
 OUT = Path("data/test_postures")
 PAD = 0.10       # extra margin around each box
 MIN_SIDE = 32    # skip crops smaller than this (pixels)

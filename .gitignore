@@ -10,7 +10,9 @@ __pycache__/
 
 # ---------- Secrets (never commit API keys) ----------
 .env
+.env.*
 *.key
+*.pem
 secrets.*
 
 # ---------- Data ----------
@@ -22,16 +24,27 @@ data/*
 !data/sources.csv
 !data/LABELING_GUIDE.md
 
-# Raw media anywhere in the repo
+# Generated training sets in the project root (train_face_baby_v4/v5 scripts)
+/face_v*/
+
+# Raw media anywhere in the repo. To add a picture that shows no infant
+# (e.g. a diagram for the README), force-add it: git add -f docs/diagram.png
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.webp
+*.heic
+*.gif
 *.mp4
 *.avi
 *.mov
 *.mkv
+*.webm
 
 # ---------- Models / training output ----------
-# Trained weights and run folders are reproducible, so they stay out of git.
-# To share one final model on purpose, force-add it:
-#   git add -f models/posture_v1/weights/best.pt
+# Trained weights and run folders stay out of git; share weights separately
+# (see "Model weights" in the README).
 models/*
 !models/.gitkeep
 runs/
@@ -41,9 +54,22 @@ runs/
 *.engine
 *.tflite
 
-# ---------- Editors / OS ----------
+# ---------- Web app ----------
+# Accounts (password hashes), baby profile and sleep/feed log.
+webdata/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# ---------- Editors / OS / local tools ----------
 .vscode/
 .idea/
+*.swp
 .DS_Store
 Thumbs.db
 desktop.ini
+# Personal Claude Code notes (machine-specific paths)
+.claude/
+CLAUDE.md
+CLAUDE.local.md
