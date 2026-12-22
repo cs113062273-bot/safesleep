@@ -64,12 +64,12 @@ class SafeSleep:
             fd = self._boxes(self.face, frame, th["face_conf"])
             faces = [(n, c, b) for n, c, b in fd if n == "face"]
             face_found = bool(faces)
-            if not babies:
-                babies = [b for n, _, b in fd if n == "baby"]
-                source = "face model" if babies else None
-        if not babies and self.coco is not None:      # last resort: COCO 'person'
+        if not babies and self.coco is not None:      # COCO 'person' crops gave better posture than the face model's
             babies = [b for _, _, b in self._boxes(self.coco, frame, th["baby_conf"], classes=[0])]
             source = "COCO person" if babies else None
+        if not babies and self.face is not None:      # last resort: the face model's baby box
+            babies = [b for n, _, b in fd if n == "baby"]
+            source = "face model" if babies else None
         baby = max(babies, key=_area) if babies else None
         probs = None
         if baby is not None:

@@ -1,6 +1,6 @@
 # SafeSleep
 
-SafeSleep is a student prototype that watches a sleeping infant through a camera and warns when something looks dangerous: the infant is on its stomach, the face is covered or out of sight, or a pillow, loose blanket, stuffed toy or bumper is near the infant. A live monitor shows the video with warnings, and a parent web app adds live viewing, a sleep log and a feeding estimate.
+SafeSleep is a student prototype that watches a sleeping infant through a camera and warns when something looks dangerous: the infant is on its stomach, the face is covered, or a pillow, loose blanket, stuffed toy or bumper is near the infant. A live monitor shows the video with warnings, and a parent web app adds live viewing, a sleep log and a feeding estimate.
 
 > **Not a medical device.** This is a student machine-learning project. It must never replace safe-sleep practice (baby on its back, bare firm crib, no loose bedding) or adult supervision.
 
@@ -9,19 +9,19 @@ SafeSleep is a student prototype that watches a sleeping infant through a camera
 ```
 camera frame
  ├── Model B  objects detector (YOLOv8s) ──> infant box + pillow / loose_blanket / stuffed_toy / bumper
- ├── Model C  face + baby detector (YOLOv8n, optional) ──> is a face visible? (infant box if B finds none)
+ ├── Model C  face + baby detector (YOLOv8n, optional) ──> face boxes on screen; no-face rule off by default
  │                       infant crop ──> Model A  posture: YOLOv8s-cls + CLIP ViT-L/14, averaged
  │                                                back / side / stomach / face_covered
  ▼
  per-frame judgement (DANGER / WARNING / OK / NO_BABY) ──> time-window rules ──> OK / WARNING / ALARM
 ```
 
-If neither detector finds the infant, a COCO `person` detector is the last fallback.
+If Model B does not find the infant, a COCO `person` detector is tried, then Model C's baby box.
 
 | Rule ([config.yaml](config.yaml)) | Condition in a frame | Result |
 | --- | --- | --- |
 | `danger_seconds: 3` | stomach probability ≥ 0.35, or face covered ≥ 0.45 | **ALARM** (beeps) |
-| `face_missing_seconds: 5` | infant found but no face visible (needs Model C) | **ALARM** (beeps) |
+| `face_missing_seconds: 5` | infant found but no face visible (needs Model C and `face_rule: true`; off by default, see [below](#face--baby-detector-model-c)) | **ALARM** (beeps) |
 | `warning_seconds: 3` | hazard object within 15% of the infant box | WARNING |
 
 A rule fires when at least 60% of the frames in its window meet the condition and clears when the share falls below 20%, so a single bad frame never alarms. With a steady dangerous view, the alarm sounds about 1.8 seconds after the danger starts. An empty bed stays quiet.
@@ -66,14 +66,27 @@ These photos show three weaknesses that the test split did not:
 
 ### Face + baby detector (Model C)
 
-Gavin reported these validation results. The weights are not in this repository, so this branch has not reproduced them, and the face rule stays off until `models/face_baby_det_v5/weights/best.pt` is present.
+Gavin's validation results, as stored in the checkpoint (`face_baby_det_v5`) and in his report:
 
 | Validation set | Result |
 | --- | --- |
 | 40 images (20 photos, each in colour and grayscale) | mAP50 0.80, recall 0.72 |
 | 20 simulated dark infrared images | mAP50 0.64, recall 0.69 |
 
-The infrared images are converted colour photos, not real night-vision footage.
+The infrared images are converted colour photos, not real night-vision footage. The validation images are not in this repository, so these figures have not been rerun here.
+
+We measured what Model C adds to the pipeline on our two photo sets with `python src/evaluate_face.py`. Each photo is held for 10 seconds as a still video, and the table counts the photos that end in ALARM:
+
+| Setting | Test split: stomach | Test split: back/side | External: stomach | External: back/side |
+| --- | ---: | ---: | ---: | ---: |
+| No-face rule off (shipped) | 12/13 | 10/36 | 10/16 | 3/26 |
+| No-face rule on, 5 s | 12/13 | 17/36 | 13/16 | 14/26 |
+
+With the rule on, the system catches 3 more stomach photos on the external set and none on the test split. It also raises 11 more false alarms on the external set and 7 more on the test split. The cause is that a visible face does not separate stomach from back sleeping in these photos. Prone infants usually turn the head to one side, so Model C finds a face in 10 of 13 stomach photos on the test split. Side sleepers often face away, so it finds a face in only 9 of 19 side photos on the test split and 3 of 10 on the external set. Lowering the face threshold does not help. On the validation split, at confidence 0.05, faces are found in 11 of 12 back photos and 12 of 15 stomach photos. **The no-face rule is therefore off by default** (`alarm.face_rule: false`). Model C still runs, draws face boxes, and counts as evidence that an infant is present.
+
+As a fallback for finding the infant, Model C's baby box did worse than COCO `person` on the 10 external photos the objects detector missed. It found 6 infants and gave the correct posture for 2, against 9 found and 8 correct for COCO. It is therefore tried last.
+
+These are still photos, so a real video, where the face appears in some frames, may behave differently. We could not check whether Model C's Roboflow training images overlap our test split. Any overlap would make Model C look better here, so it would not change the conclusion. Per-photo results are in [results/face.csv](results/face.csv).
 
 ## Set up
 
@@ -132,10 +145,11 @@ python src/posture_clip.py fit
 python src/eval_ensemble.py
 python src/evaluate_pipeline.py --split test                 # add --fallback for the live-app setting
 python src/evaluate_external.py --images path\to\photos      # add --fallback for the live-app setting
+python src/evaluate_face.py                                  # needs Model C weights; writes results/face.csv
 yolo detect val model=models/objects_v2/weights/best.pt data=data/objects2/data.yaml split=test imgsz=640 batch=16 device=0 workers=0
 ```
 
-Training uses seed 42. The evaluation scripts accept `--predictions path.csv` to export per-image results. Both pipeline evaluations leave Model C out, so their figures do not depend on it.
+Training uses seed 42. The evaluation scripts accept `--predictions path.csv` to export per-image results. `evaluate_pipeline.py` and `evaluate_external.py` leave Model C out, so their figures do not depend on it.
 
 The checkpoints behind the reference figures have these SHA-256 checksums:
 
@@ -143,6 +157,7 @@ The checkpoints behind the reference figures have these SHA-256 checksums:
 | --- | --- |
 | `models/posture_s/weights/best.pt` | `b7919152d4b9f0311f8231eb98128b2d2c4ac56384b552ba580bdfdfd484690c` |
 | `models/objects_v2/weights/best.pt` | `87e8c7f518b443ff39c016bcf8615c7ef214a28d228dff6ca50b1c909fa344f6` |
+| `models/face_baby_det_v5/weights/best.pt` | `f3a8259260826f81fae4460bfce2e417aa5a6dfdd0deb562ef7e10de933a1ab8` |
 
 ### Face + baby detector
 
@@ -162,7 +177,7 @@ Run the steps in order. Each step reads the previous weights from `models/`.
 - Results come from still photos. Real night-vision footage and real face covering have not been evaluated.
 - The external photos show that infant detection, side posture and bed-object detection drop on real home photos (see [External photos](#external-photos)).
 - If a blanket hides the whole infant, the detectors may lose both the body and the face. The rules then treat the bed as empty and stay quiet.
-- The face rule can raise false alarms when a back- or side-sleeping infant turns the face away. Its rate has not been measured.
+- The no-face rule is off by default because it raised false alarms on 14 of 26 external back or side photos (see [Model C](#face--baby-detector-model-c)). Without it, a face covered by bedding is caught only through the posture model's `face_covered` class, which was trained on digitally made examples.
 
 ## Project structure
 

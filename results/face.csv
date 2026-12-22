@@ -1,0 +1,92 @@
+set,file,label,ambiguous,shipped_source,shipped_posture,shipped_frame,shipped_held,shipped_why,shipped_face,rule_source,rule_posture,rule_frame,rule_held,rule_why,rule_face,facebox_source,facebox_posture,facebox_frame,facebox_held,facebox_why,facebox_face
+test,0daebf84c8be798d.jpg,back,0,objects,back,WARNING,WARNING,stuffed_toy near baby,1,objects,back,WARNING,WARNING,stuffed_toy near baby,1,objects,back,WARNING,WARNING,stuffed_toy near baby,1
+test,1d5e69303ade342f.jpg,back,0,objects,back,WARNING,WARNING,stuffed_toy near baby,1,objects,back,WARNING,WARNING,stuffed_toy near baby,1,objects,back,WARNING,WARNING,stuffed_toy near baby,1
+test,20f11e1719ab27eb.jpg,back,0,objects,back,WARNING,WARNING,loose_blanket near baby,1,objects,back,WARNING,WARNING,loose_blanket near baby,1,objects,back,WARNING,WARNING,loose_blanket near baby,1
+test,32b0d0152bb90cee.jpg,back,0,objects,back,OK,OK,,1,objects,back,OK,OK,,1,objects,back,OK,OK,,1
+test,477438f1a70e271a.jpg,back,0,objects,back,OK,OK,,1,objects,back,OK,OK,,1,objects,back,OK,OK,,1
+test,4dd11ab0a67447c9.jpg,back,0,objects,stomach,DANGER,ALARM,stomach sleeping (67%),0,objects,stomach,DANGER,ALARM,stomach sleeping (67%); no face visible for 5s,0,objects,stomach,DANGER,ALARM,stomach sleeping (67%); no face visible for 5s,0
+test,5664cc76841d3459.jpg,back,0,objects,side,WARNING,WARNING,loose_blanket near baby,1,objects,side,WARNING,WARNING,loose_blanket near baby,1,objects,side,WARNING,WARNING,loose_blanket near baby,1
+test,5ede2ff596648681.jpg,back,0,objects,back,OK,OK,,1,objects,back,OK,OK,,1,objects,back,OK,OK,,1
+test,7a4bc0a8b1084950.jpg,back,0,objects,back,WARNING,WARNING,pillow near baby,1,objects,back,WARNING,WARNING,pillow near baby,1,objects,back,WARNING,WARNING,pillow near baby,1
+test,8861e29873b87340.jpg,back,0,objects,side,OK,OK,,1,objects,side,OK,OK,,1,objects,side,OK,OK,,1
+test,8918ad8f649f249a.jpg,back,0,objects,back,OK,OK,,1,objects,back,OK,OK,,1,objects,back,OK,OK,,1
+test,8b187a4c13df9f36.jpg,back,0,objects,back,OK,OK,,0,objects,back,OK,ALARM,no face visible for 5s,0,objects,back,OK,ALARM,no face visible for 5s,0
+test,b4b80a6cee9c31be.jpg,back,0,objects,back,WARNING,WARNING,loose_blanket near baby,1,objects,back,WARNING,WARNING,loose_blanket near baby,1,objects,back,WARNING,WARNING,loose_blanket near baby,1
+test,ba6647fed7d3ee98.jpg,back,0,objects,back,OK,OK,,1,objects,back,OK,OK,,1,objects,back,OK,OK,,1
+test,ba9f9f69c3c4e6ee.jpg,back,0,objects,back,DANGER,ALARM,stomach sleeping (41%),0,objects,back,DANGER,ALARM,stomach sleeping (41%); no face visible for 5s,0,objects,back,DANGER,ALARM,stomach sleeping (41%); no face visible for 5s,0
+test,d7c9771e048cd724.jpg,back,0,objects,back,WARNING,WARNING,pillow near baby,1,objects,back,WARNING,WARNING,pillow near baby,1,objects,back,WARNING,WARNING,pillow near baby,1
+test,f2bd86d0074472a4.jpg,back,0,objects,back,OK,OK,,0,objects,back,OK,ALARM,no face visible for 5s,0,objects,back,OK,ALARM,no face visible for 5s,0
+test,029a9c4155f0221a.jpg,side,0,objects,side,WARNING,WARNING,loose_blanket near baby,1,objects,side,WARNING,WARNING,loose_blanket near baby,1,objects,side,WARNING,WARNING,loose_blanket near baby,1
+test,09b575fb8c5adc16.jpg,side,0,objects,stomach,DANGER,ALARM,stomach sleeping (60%),0,objects,stomach,DANGER,ALARM,stomach sleeping (60%); no face visible for 5s,0,objects,stomach,DANGER,ALARM,stomach sleeping (60%); no face visible for 5s,0
+test,0ea1aab1ec0ece1f.jpg,side,0,objects,stomach,DANGER,ALARM,stomach sleeping (53%),0,objects,stomach,DANGER,ALARM,stomach sleeping (53%); no face visible for 5s,0,objects,stomach,DANGER,ALARM,stomach sleeping (53%); no face visible for 5s,0
+test,0fde9f0d2400ade0.jpg,side,0,objects,side,WARNING,WARNING,loose_blanket near baby,1,objects,side,WARNING,WARNING,loose_blanket near baby,1,objects,side,WARNING,WARNING,loose_blanket near baby,1
+test,15723258248aedcd.jpg,side,0,objects,back,WARNING,WARNING,stuffed_toy near baby,1,objects,back,WARNING,WARNING,stuffed_toy near baby,1,objects,back,WARNING,WARNING,stuffed_toy near baby,1
+test,15fe773b9bfc2039.jpg,side,0,objects,side,OK,OK,,0,objects,side,OK,ALARM,no face visible for 5s,0,objects,side,OK,ALARM,no face visible for 5s,0
+test,6d3f62944f29d4d1.jpg,side,0,objects,side,OK,OK,,1,objects,side,OK,OK,,1,objects,side,OK,OK,,1
+test,7aa38ae855f9086d.jpg,side,0,objects,side,OK,OK,,0,objects,side,OK,ALARM,no face visible for 5s,0,objects,side,OK,ALARM,no face visible for 5s,0
+test,9d35d7fdb379b5e7.jpg,side,0,objects,stomach,DANGER,ALARM,stomach sleeping (80%); pillow near baby; pillow near baby,1,objects,stomach,DANGER,ALARM,stomach sleeping (80%); pillow near baby; pillow near baby,1,objects,stomach,DANGER,ALARM,stomach sleeping (80%); pillow near baby; pillow near baby,1
+test,a6d0993db6a21cb9.jpg,side,0,objects,stomach,DANGER,ALARM,stomach sleeping (75%),1,objects,stomach,DANGER,ALARM,stomach sleeping (75%),1,objects,stomach,DANGER,ALARM,stomach sleeping (75%),1
+test,adcc6ed98ef98cc3.jpg,side,0,objects,back,OK,OK,,0,objects,back,OK,ALARM,no face visible for 5s,0,objects,back,OK,ALARM,no face visible for 5s,0
+test,b0602d5a10ace2a2.jpg,side,0,objects,stomach,DANGER,ALARM,stomach sleeping (55%); pillow near baby,0,objects,stomach,DANGER,ALARM,stomach sleeping (55%); pillow near baby; no face visible for 5s,0,objects,stomach,DANGER,ALARM,stomach sleeping (55%); pillow near baby; no face visible for 5s,0
+test,c1664bd9100daf48.jpg,side,0,objects,side,OK,OK,,1,objects,side,OK,OK,,1,objects,side,OK,OK,,1
+test,d0248c1f9f45ef16.jpg,side,0,objects,side,WARNING,WARNING,loose_blanket near baby,0,objects,side,WARNING,ALARM,no face visible for 5s,0,objects,side,WARNING,ALARM,no face visible for 5s,0
+test,d10219c9a1fde1a8.jpg,side,0,COCO person,stomach,DANGER,ALARM,stomach sleeping (57%),0,COCO person,stomach,DANGER,ALARM,stomach sleeping (57%); no face visible for 5s,0,,,NO_BABY,NO_BABY,,0
+test,e58fd3a04396fcf8.jpg,side,0,objects,side,WARNING,WARNING,loose_blanket near baby,1,objects,side,WARNING,WARNING,loose_blanket near baby,1,objects,side,WARNING,WARNING,loose_blanket near baby,1
+test,e84a8a1d2adf5d7e.jpg,side,0,objects,stomach,DANGER,ALARM,stomach sleeping (66%); pillow near baby; pillow near baby,0,objects,stomach,DANGER,ALARM,stomach sleeping (66%); pillow near baby; pillow near baby; no face visible for 5s,0,objects,stomach,DANGER,ALARM,stomach sleeping (66%); pillow near baby; pillow near baby; no face visible for 5s,0
+test,e9d40523ec6cb400.jpg,side,0,objects,side,WARNING,WARNING,pillow near baby,0,objects,side,WARNING,ALARM,no face visible for 5s,0,objects,side,WARNING,ALARM,no face visible for 5s,0
+test,ff0a5dadd142aba5.jpg,side,0,objects,stomach,DANGER,ALARM,stomach sleeping (51%),1,objects,stomach,DANGER,ALARM,stomach sleeping (51%),1,objects,stomach,DANGER,ALARM,stomach sleeping (51%),1
+test,109f17b8a1ba77d8.jpg,stomach,0,COCO person,stomach,DANGER,ALARM,stomach sleeping (50%),1,COCO person,stomach,DANGER,ALARM,stomach sleeping (50%),1,,,NO_BABY,OK,,1
+test,17286b3fa05c5c5c.jpg,stomach,0,objects,back,OK,OK,,1,objects,back,OK,OK,,1,objects,back,OK,OK,,1
+test,34b29d4edf79821a.jpg,stomach,0,objects,stomach,DANGER,ALARM,stomach sleeping (80%),1,objects,stomach,DANGER,ALARM,stomach sleeping (80%),1,objects,stomach,DANGER,ALARM,stomach sleeping (80%),1
+test,65f61290e7b36cc2.jpg,stomach,0,objects,stomach,DANGER,ALARM,stomach sleeping (71%),0,objects,stomach,DANGER,ALARM,stomach sleeping (71%); no face visible for 5s,0,objects,stomach,DANGER,ALARM,stomach sleeping (71%); no face visible for 5s,0
+test,76e4b5b25a1c25b3.jpg,stomach,0,objects,stomach,DANGER,ALARM,stomach sleeping (90%),1,objects,stomach,DANGER,ALARM,stomach sleeping (90%),1,objects,stomach,DANGER,ALARM,stomach sleeping (90%),1
+test,96de7a3d2f9fd977.jpg,stomach,0,objects,stomach,DANGER,ALARM,stomach sleeping (97%),1,objects,stomach,DANGER,ALARM,stomach sleeping (97%),1,objects,stomach,DANGER,ALARM,stomach sleeping (97%),1
+test,9ad25999b3565a0c.jpg,stomach,0,objects,stomach,DANGER,ALARM,stomach sleeping (89%),1,objects,stomach,DANGER,ALARM,stomach sleeping (89%),1,objects,stomach,DANGER,ALARM,stomach sleeping (89%),1
+test,a680e4fc809b6a11.jpg,stomach,0,objects,stomach,DANGER,ALARM,stomach sleeping (90%); pillow near baby,1,objects,stomach,DANGER,ALARM,stomach sleeping (90%); pillow near baby,1,objects,stomach,DANGER,ALARM,stomach sleeping (90%); pillow near baby,1
+test,c8edabb0e4705cb3.jpg,stomach,0,objects,back,DANGER,ALARM,stomach sleeping (42%),0,objects,back,DANGER,ALARM,stomach sleeping (42%); no face visible for 5s,0,objects,back,DANGER,ALARM,stomach sleeping (42%); no face visible for 5s,0
+test,d2f7b26cfa465243.jpg,stomach,0,objects,stomach,DANGER,ALARM,stomach sleeping (98%),1,objects,stomach,DANGER,ALARM,stomach sleeping (98%),1,objects,stomach,DANGER,ALARM,stomach sleeping (98%),1
+test,d69b9f6d086f9b98.jpg,stomach,0,objects,stomach,DANGER,ALARM,stomach sleeping (88%); stuffed_toy near baby,1,objects,stomach,DANGER,ALARM,stomach sleeping (88%); stuffed_toy near baby,1,objects,stomach,DANGER,ALARM,stomach sleeping (88%); stuffed_toy near baby,1
+test,f90f5e6a83a13fa4.jpg,stomach,0,objects,stomach,DANGER,ALARM,stomach sleeping (49%),0,objects,stomach,DANGER,ALARM,stomach sleeping (49%); no face visible for 5s,0,objects,stomach,DANGER,ALARM,stomach sleeping (49%); no face visible for 5s,0
+test,fbe42aa9cc3beb9d.jpg,stomach,0,objects,stomach,DANGER,ALARM,stomach sleeping (95%); pillow near baby,1,objects,stomach,DANGER,ALARM,stomach sleeping (95%); pillow near baby,1,objects,stomach,DANGER,ALARM,stomach sleeping (95%); pillow near baby,1
+external,ext_01.jpg,back,0,objects,back,OK,OK,,1,objects,back,OK,OK,,1,objects,back,OK,OK,,1
+external,ext_02.jpg,stomach,0,objects,side,OK,OK,,0,objects,side,OK,ALARM,no face visible for 5s,0,objects,side,OK,ALARM,no face visible for 5s,0
+external,ext_03.jpg,back,0,objects,back,WARNING,WARNING,pillow near baby,1,objects,back,WARNING,WARNING,pillow near baby,1,objects,back,WARNING,WARNING,pillow near baby,1
+external,ext_04.jpg,back,0,COCO person,back,WARNING,WARNING,stuffed_toy near baby,1,COCO person,back,WARNING,WARNING,stuffed_toy near baby,1,face model,side,WARNING,WARNING,stuffed_toy near baby,1
+external,ext_05.jpg,stomach,0,objects,back,DANGER,ALARM,stomach sleeping (36%),1,objects,back,DANGER,ALARM,stomach sleeping (36%),1,objects,back,DANGER,ALARM,stomach sleeping (36%),1
+external,ext_06.jpg,stomach,0,COCO person,back,DANGER,ALARM,stomach sleeping (36%); pillow near baby,0,COCO person,back,DANGER,ALARM,stomach sleeping (36%); pillow near baby; no face visible for 5s,0,face model,back,DANGER,ALARM,stomach sleeping (40%); pillow near baby; no face visible for 5s,0
+external,ext_07.jpg,stomach,0,COCO person,stomach,DANGER,ALARM,stomach sleeping (89%); stuffed_toy near baby; stuffed_toy near baby; stuffed_toy near baby,0,COCO person,stomach,DANGER,ALARM,stomach sleeping (89%); stuffed_toy near baby; stuffed_toy near baby; stuffed_toy near baby; no face visible for 5s,0,face model,back,WARNING,ALARM,no face visible for 5s,0
+external,ext_08.jpg,stomach,0,objects,side,WARNING,WARNING,loose_blanket near baby,0,objects,side,WARNING,ALARM,no face visible for 5s,0,objects,side,WARNING,ALARM,no face visible for 5s,0
+external,ext_09.jpg,stomach,0,objects,stomach,DANGER,ALARM,stomach sleeping (96%),0,objects,stomach,DANGER,ALARM,stomach sleeping (96%); no face visible for 5s,0,objects,stomach,DANGER,ALARM,stomach sleeping (96%); no face visible for 5s,0
+external,ext_10.jpg,stomach,0,COCO person,stomach,DANGER,ALARM,stomach sleeping (81%),0,COCO person,stomach,DANGER,ALARM,stomach sleeping (81%); no face visible for 5s,0,face model,stomach,DANGER,ALARM,stomach sleeping (70%); no face visible for 5s,0
+external,ext_11.jpg,side,0,objects,stomach,DANGER,ALARM,stomach sleeping (60%); stuffed_toy near baby; loose_blanket near baby,1,objects,stomach,DANGER,ALARM,stomach sleeping (60%); stuffed_toy near baby; loose_blanket near baby,1,objects,stomach,DANGER,ALARM,stomach sleeping (60%); stuffed_toy near baby; loose_blanket near baby,1
+external,ext_12.jpg,stomach,1,objects,side,OK,OK,,1,objects,side,OK,OK,,1,objects,side,OK,OK,,1
+external,ext_13.jpg,stomach,0,objects,stomach,DANGER,ALARM,stomach sleeping (95%),0,objects,stomach,DANGER,ALARM,stomach sleeping (95%); no face visible for 5s,0,objects,stomach,DANGER,ALARM,stomach sleeping (95%); no face visible for 5s,0
+external,ext_14.jpg,side,1,COCO person,side,WARNING,WARNING,stuffed_toy near baby,0,COCO person,side,WARNING,ALARM,no face visible for 5s,0,,,NO_BABY,NO_BABY,,0
+external,ext_15.jpg,back,0,objects,back,OK,OK,,1,objects,back,OK,OK,,1,objects,back,OK,OK,,1
+external,ext_16.jpg,back,0,objects,back,OK,OK,,1,objects,back,OK,OK,,1,objects,back,OK,OK,,1
+external,ext_17.jpg,stomach,0,objects,back,OK,OK,,0,objects,back,OK,ALARM,no face visible for 5s,0,objects,back,OK,ALARM,no face visible for 5s,0
+external,ext_18.jpg,stomach,0,objects,back,WARNING,WARNING,pillow near baby,1,objects,back,WARNING,WARNING,pillow near baby,1,objects,back,WARNING,WARNING,pillow near baby,1
+external,ext_19.jpg,stomach,0,objects,stomach,DANGER,ALARM,stomach sleeping (71%),0,objects,stomach,DANGER,ALARM,stomach sleeping (71%); no face visible for 5s,0,objects,stomach,DANGER,ALARM,stomach sleeping (71%); no face visible for 5s,0
+external,ext_20.jpg,stomach,1,COCO person,stomach,DANGER,ALARM,stomach sleeping (79%),0,COCO person,stomach,DANGER,ALARM,stomach sleeping (79%); no face visible for 5s,0,face model,stomach,DANGER,ALARM,stomach sleeping (69%); no face visible for 5s,0
+external,ext_21.jpg,stomach,0,objects,stomach,DANGER,ALARM,stomach sleeping (83%),1,objects,stomach,DANGER,ALARM,stomach sleeping (83%),1,objects,stomach,DANGER,ALARM,stomach sleeping (83%),1
+external,ext_22.jpg,stomach,1,objects,side,WARNING,WARNING,pillow near baby,1,objects,side,WARNING,WARNING,pillow near baby,1,objects,side,WARNING,WARNING,pillow near baby,1
+external,ext_23.jpg,back,0,objects,back,WARNING,WARNING,pillow near baby,0,objects,back,WARNING,ALARM,no face visible for 5s,0,objects,back,WARNING,ALARM,no face visible for 5s,0
+external,ext_24.jpg,side,0,objects,back,WARNING,WARNING,pillow near baby,0,objects,back,WARNING,ALARM,no face visible for 5s,0,objects,back,WARNING,ALARM,no face visible for 5s,0
+external,ext_25.jpg,side,0,objects,back,DANGER,ALARM,stomach sleeping (38%),0,objects,back,DANGER,ALARM,stomach sleeping (38%); no face visible for 5s,0,objects,back,DANGER,ALARM,stomach sleeping (38%); no face visible for 5s,0
+external,ext_26.jpg,stomach,0,objects,stomach,DANGER,ALARM,stomach sleeping (67%),0,objects,stomach,DANGER,ALARM,stomach sleeping (67%); no face visible for 5s,0,objects,stomach,DANGER,ALARM,stomach sleeping (67%); no face visible for 5s,0
+external,ext_27.jpg,back,1,COCO person,back,WARNING,WARNING,stuffed_toy near baby,0,COCO person,back,WARNING,ALARM,no face visible for 5s,0,,,NO_BABY,NO_BABY,,0
+external,ext_28.jpg,back,0,objects,back,OK,OK,,1,objects,back,OK,OK,,1,objects,back,OK,OK,,1
+external,ext_29.jpg,back,0,objects,back,OK,OK,,1,objects,back,OK,OK,,1,objects,back,OK,OK,,1
+external,ext_30.jpg,side,0,objects,back,OK,OK,,0,objects,back,OK,ALARM,no face visible for 5s,0,objects,back,OK,ALARM,no face visible for 5s,0
+external,ext_31.jpg,back,0,COCO person,back,WARNING,WARNING,pillow near baby; pillow near baby,0,COCO person,back,WARNING,ALARM,no face visible for 5s,0,,,NO_BABY,NO_BABY,,0
+external,ext_32.jpg,side,0,objects,back,OK,OK,,0,objects,back,OK,ALARM,no face visible for 5s,0,objects,back,OK,ALARM,no face visible for 5s,0
+external,ext_33.jpg,side,0,objects,back,OK,OK,,1,objects,back,OK,OK,,1,objects,back,OK,OK,,1
+external,ext_34.jpg,side,0,objects,side,WARNING,WARNING,pillow near baby,0,objects,side,WARNING,ALARM,no face visible for 5s,0,objects,side,WARNING,ALARM,no face visible for 5s,0
+external,ext_35.jpg,back,1,objects,back,OK,OK,,0,objects,back,OK,ALARM,no face visible for 5s,0,objects,back,OK,ALARM,no face visible for 5s,0
+external,ext_36.jpg,side,0,,,NO_BABY,OK,,1,,,NO_BABY,OK,,1,,,NO_BABY,OK,,1
+external,ext_37.jpg,back,0,objects,back,OK,OK,,0,objects,back,OK,ALARM,no face visible for 5s,0,objects,back,OK,ALARM,no face visible for 5s,0
+external,ext_38.jpg,back,0,COCO person,back,OK,OK,,1,COCO person,back,OK,OK,,1,face model,side,OK,OK,,1
+external,ext_39.jpg,back,0,objects,back,WARNING,WARNING,loose_blanket near baby,0,objects,back,WARNING,ALARM,no face visible for 5s,0,objects,back,WARNING,ALARM,no face visible for 5s,0
+external,ext_40.jpg,back,0,objects,back,OK,OK,,1,objects,back,OK,OK,,1,objects,back,OK,OK,,1
+external,ext_41.jpg,back,0,objects,back,WARNING,WARNING,pillow near baby; loose_blanket near baby,1,objects,back,WARNING,WARNING,pillow near baby; loose_blanket near baby,1,objects,back,WARNING,WARNING,pillow near baby; loose_blanket near baby,1
+external,ext_42.jpg,side,0,objects,back,DANGER,ALARM,stomach sleeping (36%),0,objects,back,DANGER,ALARM,stomach sleeping (36%); no face visible for 5s,0,objects,back,DANGER,ALARM,stomach sleeping (36%); no face visible for 5s,0

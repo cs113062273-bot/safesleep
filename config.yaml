@@ -19,7 +19,8 @@ thresholds:
 
 alarm:
   danger_seconds: 3.0          # stomach / face covered -> ALARM
-  face_missing_seconds: 5.0    # infant found but no face visible -> ALARM (needs models.face)
+  face_rule: false             # no-face rule off: see README, it raised false alarms 3/26 -> 14/26
+  face_missing_seconds: 5.0    # infant found but no face visible -> ALARM (needs face_rule and models.face)
   warning_seconds: 3.0         # hazard object near the infant (or side, below) -> WARNING
   on_ratio: 0.6                # a rule fires when >= 60% of the frames in its window meet it
   clear_ratio: 0.2             # and clears when that share drops below 20%

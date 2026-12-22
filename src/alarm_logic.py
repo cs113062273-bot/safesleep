@@ -9,7 +9,8 @@ its window and clears when that share drops below `clear_ratio`.
 | danger_seconds             | stomach or face covered (DANGER frame) | ALARM   |
 | face_missing_seconds       | infant found, but no face visible      | ALARM   |
 | warning_seconds            | hazard object near infant, or side     | WARNING |
-The face rule needs the face model (models.face); without it the rule is off.
+The face rule needs the face model (models.face) and alarm.face_rule: true; it is off by default
+(see README: on our test photos it adds more false alarms than it catches).
 """
 from collections import deque
 from dataclasses import dataclass, field
@@ -61,6 +62,7 @@ class SafetyMonitor:
         self.windows = {"danger": a["danger_seconds"], "face_missing": a["face_missing_seconds"],
                         "warning": a["warning_seconds"]}
         self.on, self.off = a["on_ratio"], a["clear_ratio"]
+        self.face_rule = a.get("face_rule", False)
         self.keep = max(self.windows.values()) + 1.0
         self.hist = {k: deque() for k in self.windows}
         self.active = dict.fromkeys(self.windows, False)
@@ -103,7 +105,7 @@ class SafetyMonitor:
         level, reasons = OK, []
         if self._rule("danger", t):
             level, reasons = ALARM, list(self.reasons["danger"])
-        if face_found is not None and self._rule("face_missing", t):
+        if self.face_rule and face_found is not None and self._rule("face_missing", t):
             level = ALARM
             reasons.append(f"no face visible for {self.windows['face_missing']:g}s")
         if self._rule("warning", t) and level == OK:

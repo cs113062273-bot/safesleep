@@ -7,6 +7,7 @@ from alarm_logic import ALARM, DANGER, NO_BABY, OK, WARNING, SafetyMonitor, judg
 from utils import load_config  # noqa: E402
 
 CFG = load_config()
+CFG["alarm"]["face_rule"] = True        # face tests below exercise the rule itself
 BABY = [100, 100, 300, 300]
 SAFE = {"back": .9, "side": .05, "stomach": .03, "face_covered": .02}
 PRONE = {"back": .1, "side": .1, "stomach": .75, "face_covered": .05}
@@ -14,9 +15,9 @@ COVER = {"back": .1, "side": .1, "stomach": .05, "face_covered": .75}
 PILLOW_NEAR = [("pillow", .9, [250, 250, 400, 400])]
 
 
-def run(frames, faces=None, fps=10):
+def run(frames, faces=None, fps=10, cfg=CFG):
     """frames: FrameStates at `fps`; faces: per-frame True/False, or None for no face model."""
-    m = SafetyMonitor(CFG)
+    m = SafetyMonitor(cfg)
     faces = faces or [None] * len(frames)
     return [m.update(i / fps, f, face)[0] for i, (f, face) in enumerate(zip(frames, faces))]
 
@@ -77,6 +78,9 @@ def test_face_rule_off_without_face_model_or_baby():
     assert run(frames(SAFE, 6))[-1] == OK                                  # faces=None
     empty = [judge_frame(None, None, [], CFG)] * 60
     assert run(empty, faces=[False] * 60)[-1] == NO_BABY                   # empty bed stays quiet
+    off = dict(CFG, alarm=dict(CFG["alarm"], face_rule=False))
+    f = frames(SAFE, 6)
+    assert run(f, faces=[False] * len(f), cfg=off)[-1] == OK                # switched off in config
 
 
 def test_alarm_outranks_warning():
