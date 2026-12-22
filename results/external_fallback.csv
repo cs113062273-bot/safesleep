@@ -1,0 +1,43 @@
+file,label,ambiguous,hazards,baby,posture,state,detected
+ext_01.jpg,back,0,pillow loose_blanket,1,back,OK,
+ext_02.jpg,stomach,0,pillow,1,side,OK,
+ext_03.jpg,back,0,,1,back,WARNING,pillow
+ext_04.jpg,back,0,bumper,1,back,WARNING,stuffed_toy
+ext_05.jpg,stomach,0,pillow stuffed_toy bumper,1,back,DANGER,
+ext_06.jpg,stomach,0,pillow loose_blanket bumper,1,back,DANGER,pillow
+ext_07.jpg,stomach,0,stuffed_toy,1,stomach,DANGER,stuffed_toy
+ext_08.jpg,stomach,0,pillow,1,side,WARNING,loose_blanket
+ext_09.jpg,stomach,0,,1,stomach,DANGER,
+ext_10.jpg,stomach,0,,1,stomach,DANGER,
+ext_11.jpg,side,0,stuffed_toy bumper,1,stomach,DANGER,loose_blanket stuffed_toy
+ext_12.jpg,stomach,1,loose_blanket,1,side,OK,
+ext_13.jpg,stomach,0,,1,stomach,DANGER,
+ext_14.jpg,side,1,loose_blanket stuffed_toy,1,side,WARNING,stuffed_toy
+ext_15.jpg,back,0,pillow loose_blanket,1,back,OK,
+ext_16.jpg,back,0,loose_blanket,1,back,OK,
+ext_17.jpg,stomach,0,pillow,1,back,OK,
+ext_18.jpg,stomach,0,pillow,1,back,WARNING,pillow
+ext_19.jpg,stomach,0,,1,stomach,DANGER,
+ext_20.jpg,stomach,1,,1,stomach,DANGER,
+ext_21.jpg,stomach,0,,1,stomach,DANGER,
+ext_22.jpg,stomach,1,,1,side,WARNING,pillow
+ext_23.jpg,back,0,bumper,1,back,WARNING,pillow
+ext_24.jpg,side,0,pillow loose_blanket,1,back,WARNING,pillow
+ext_25.jpg,side,0,pillow,1,back,DANGER,
+ext_26.jpg,stomach,0,loose_blanket,1,stomach,DANGER,
+ext_27.jpg,back,1,stuffed_toy,1,back,WARNING,stuffed_toy
+ext_28.jpg,back,0,pillow loose_blanket,1,back,OK,
+ext_29.jpg,back,0,loose_blanket,1,back,OK,
+ext_30.jpg,side,0,pillow,1,back,OK,
+ext_31.jpg,back,0,pillow,1,back,WARNING,pillow
+ext_32.jpg,side,0,loose_blanket,1,back,OK,
+ext_33.jpg,side,0,pillow loose_blanket stuffed_toy,1,back,OK,
+ext_34.jpg,side,0,pillow loose_blanket,1,side,WARNING,pillow
+ext_35.jpg,back,1,pillow loose_blanket,1,back,OK,
+ext_36.jpg,side,0,loose_blanket,0,,NO_BABY,
+ext_37.jpg,back,0,pillow loose_blanket,1,back,OK,
+ext_38.jpg,back,0,stuffed_toy,1,back,OK,
+ext_39.jpg,back,0,,1,back,WARNING,loose_blanket
+ext_40.jpg,back,0,stuffed_toy,1,back,OK,
+ext_41.jpg,back,0,loose_blanket,1,back,WARNING,loose_blanket pillow
+ext_42.jpg,side,0,pillow,1,back,DANGER,

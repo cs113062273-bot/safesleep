@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeSleep · Log in</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="login-page">
+<main class="login-box card">
+  <h1>SafeSleep</h1>
+  <p class="muted" id="intro">Log in to see the baby monitor.</p>
+  <form id="form">
+    <label>Username <input name="username" autocomplete="username" required></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+    <button type="submit" id="submit">Log in</button>
+    <p class="error" id="error" role="alert"></p>
+  </form>
+</main>
+<script>
+let mode = "login";
+fetch("/api/setup").then(r => r.json()).then(s => {
+  if (s.needs_account) {
+    mode = "register";
+    document.getElementById("intro").textContent =
+      "First time here: create the parent account (password 6+ characters).";
+    document.getElementById("submit").textContent = "Create account";
+    document.querySelector("[name=password]").autocomplete = "new-password";
+  }
+});
+document.getElementById("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const r = await fetch(mode === "register" ? "/api/register" : "/api/login", {
+    method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({username: f.get("username"), password: f.get("password")})
+  });
+  const j = await r.json();
+  if (r.ok) location.href = "/";
+  else document.getElementById("error").textContent = j.error || "Something went wrong.";
+});
+</script>
+</body>
+</html>

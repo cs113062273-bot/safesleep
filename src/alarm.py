@@ -1,25 +1,24 @@
-"""Audible alarm (non-blocking, rate limited)."""
-import sys
+"""Beeps in a background thread while the alarm is active (Windows; elsewhere the terminal bell)."""
 import threading
 import time
 
 
-class Alarm:
-    def __init__(self, enabled=True, min_gap=1.5):
-        self.enabled, self.min_gap, self._t = enabled, min_gap, 0.0
+class Beeper:
+    def __init__(self):
+        self.active = threading.Event()
+        threading.Thread(target=self._run, daemon=True).start()
 
-    def _beep(self):
-        try:
-            if sys.platform == "win32":
-                import winsound
-                for f in (1200, 900, 1200):
-                    winsound.Beep(f, 180)
+    def set(self, on):
+        (self.active.set if on else self.active.clear)()
+
+    def _run(self):
+        while True:
+            if self.active.is_set():
+                try:
+                    import winsound
+                    winsound.Beep(1000, 300)
+                except Exception:
+                    print("\a", end="", flush=True)
+                time.sleep(0.7)
             else:
-                print("\a", end="", flush=True)
-        except Exception:
-            pass
-
-    def ring(self):
-        if self.enabled and time.time() - self._t > self.min_gap:
-            self._t = time.time()
-            threading.Thread(target=self._beep, daemon=True).start()
+                time.sleep(0.1)

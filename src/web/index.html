@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeSleep</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <strong>SafeSleep</strong>
+  <span class="muted" id="who"></span>
+  <button class="link" id="logout">Log out</button>
+</header>
+
+<main class="layout">
+  <!-- ============ LEFT: baby, sleep, hunger, week ============ -->
+  <section class="left">
+
+    <article class="card" id="baby-card">
+      <div class="card-head">
+        <h2>Baby</h2>
+        <button class="link" id="edit-baby">Edit</button>
+      </div>
+      <p id="baby-summary" class="big">No profile yet.</p>
+      <form id="baby-form" class="grid-form" hidden>
+        <label>Name <input name="name" placeholder="Baby"></label>
+        <label>Birth date <input name="birth_date" type="date"></label>
+        <label>or age (months) <input name="age_months" type="number" min="0" max="60" step="0.5"></label>
+        <button type="submit">Save</button>
+      </form>
+    </article>
+
+    <article class="card" id="sleep-card">
+      <div class="card-head"><h2>Sleep</h2><span class="chip" id="sleep-chip">–</span></div>
+      <p id="sleep-main" class="big">Set the baby's age to get sleep estimates.</p>
+      <div class="progress" id="sleep-progress" hidden>
+        <div class="range" id="sleep-range"></div>
+        <div class="bar" id="sleep-bar"></div>
+      </div>
+      <p id="sleep-detail" class="muted"></p>
+      <p id="sleep-guide" class="small muted"></p>
+    </article>
+
+    <article class="card" id="hunger-card">
+      <div class="card-head"><h2>Hunger</h2><span class="chip" id="hunger-chip">–</span></div>
+      <p id="hunger-main" class="big"></p>
+      <p id="hunger-detail" class="muted"></p>
+      <p id="hunger-cues" class="small"></p>
+      <form id="feed-form" class="row-form">
+        <button type="button" id="fed-now">Fed now</button>
+        <span class="muted small">or at</span>
+        <input type="datetime-local" name="time">
+        <button type="submit" class="secondary">Log feeding</button>
+      </form>
+      <ul id="feed-list" class="plain small"></ul>
+    </article>
+
+    <article class="card" id="week-card">
+      <div class="card-head"><h2>Sleep this week</h2><span class="small muted" id="week-rec"></span></div>
+      <div class="legend small">
+        <span><i class="swatch camera"></i>Camera</span>
+        <span><i class="swatch manual"></i>Added by hand</span>
+      </div>
+      <div id="week" class="week" role="table" aria-label="Sleep per day, last 7 days"></div>
+      <div class="axis small muted"><span></span><div class="ticks"><span style="left:0">0:00</span><span style="left:25%">6:00</span><span style="left:50%">12:00</span><span style="left:75%">18:00</span><span style="left:100%">24:00</span></div><span></span></div>
+      <div id="day-detail" class="small"></div>
+      <details>
+        <summary class="small">Add a sleep by hand</summary>
+        <form id="sleep-form" class="row-form">
+          <label class="small">Start <input type="datetime-local" name="start" required></label>
+          <label class="small">End <input type="datetime-local" name="end" required></label>
+          <button type="submit" class="secondary">Add</button>
+        </form>
+      </details>
+      <div id="tooltip" class="tooltip" hidden></div>
+    </article>
+
+    <article class="card">
+      <details>
+        <summary class="small">Add another parent account</summary>
+        <form id="user-form" class="row-form">
+          <input name="username" placeholder="username" autocomplete="off">
+          <input name="password" type="password" placeholder="password (6+)" autocomplete="new-password">
+          <button type="submit" class="secondary">Add</button>
+        </form>
+      </details>
+    </article>
+  </section>
+
+  <!-- ============ RIGHT: live monitor ============ -->
+  <section class="right">
+    <article class="card monitor">
+      <div class="status" id="status" data-level="OFF">
+        <span class="status-icon" id="status-icon">●</span>
+        <span id="status-label">Connecting…</span>
+        <span id="status-reasons" class="reasons"></span>
+      </div>
+      <div class="video-wrap">
+        <img id="video" alt="Live camera with detections">
+        <p id="video-msg" class="video-msg" hidden></p>
+      </div>
+      <div class="leave-row">
+        <button id="leave" class="leave">Leaving with baby</button>
+        <span class="small muted">Mutes alarms for 60 s and ends the current sleep.</span>
+      </div>
+      <div class="chips small" id="det"></div>
+      <label class="small toggle"><input type="checkbox" id="sound" checked> Beep in this browser on ALARM</label>
+    </article>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

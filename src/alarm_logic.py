@@ -1,10 +1,22 @@
-"""Turn per-frame observations into a stable alarm state (temporal smoothing)."""
+"""Per-frame judgement, then time-window rules that decide when to warn or alarm.
+
+judge_frame() looks at ONE frame and returns OK / WARNING / DANGER / NO_BABY.
+SafetyMonitor turns a stream of frames into OK / WARNING / ALARM / NO_BABY, so one bad frame never
+triggers an alarm. Each rule fires when its condition holds in at least `on_ratio` of the frames of
+its window and clears when that share drops below `clear_ratio`.
+
+| Rule                       | Frame condition                        | Level   |
+| danger_seconds             | stomach or face covered (DANGER frame) | ALARM   |
+| face_missing_seconds       | infant found, but no face visible      | ALARM   |
+| warning_seconds            | hazard object near infant, or side     | WARNING |
+The face rule needs the face model (models.face); without it the rule is off.
+"""
 from collections import deque
 from dataclasses import dataclass, field
 
 from utils import HAZARD_OBJECTS, near
 
-OK, WARNING, DANGER, NO_BABY = "OK", "WARNING", "DANGER", "NO_BABY"
+OK, WARNING, DANGER, ALARM, NO_BABY = "OK", "WARNING", "DANGER", "ALARM", "NO_BABY"
 
 
 @dataclass
@@ -40,30 +52,62 @@ def judge_frame(baby_box, posture_probs, objects, cfg):
     return FrameState(level, reasons)
 
 
-class AlarmSmoother:
-    """Fires only if danger persists: >= danger_ratio of frames within window_seconds."""
+class SafetyMonitor:
+    """Time-window rules over judge_frame() output. Time comes from the caller (video time or wall clock),
+    so the rules behave the same at any frame rate or stride."""
 
-    def __init__(self, cfg, fps=30.0):
+    def __init__(self, cfg):
         a = cfg["alarm"]
-        self.n = max(3, int(a["window_seconds"] * fps))
-        self.hi, self.lo = a["danger_ratio"], a["clear_ratio"]
-        self.hist = deque(maxlen=self.n)
-        self.active = False
-        self.last = FrameState()
+        self.windows = {"danger": a["danger_seconds"], "face_missing": a["face_missing_seconds"],
+                        "warning": a["warning_seconds"]}
+        self.on, self.off = a["on_ratio"], a["clear_ratio"]
+        self.keep = max(self.windows.values()) + 1.0
+        self.hist = {k: deque() for k in self.windows}
+        self.active = dict.fromkeys(self.windows, False)
+        self.reasons = {"danger": [], "warning": []}
+        self.t0 = None
 
-    def update(self, st: FrameState):
-        self.last = st
-        self.hist.append(st.level)
-        if len(self.hist) < self.n // 2:          # not enough evidence yet
-            return OK, st.reasons
-        ratio = sum(l == DANGER for l in self.hist) / len(self.hist)
-        warn = sum(l in (WARNING, DANGER) for l in self.hist) / len(self.hist)
-        if not self.active and ratio >= self.hi:
-            self.active = True
-        elif self.active and ratio < self.lo:
-            self.active = False
-        if self.active:
-            return DANGER, st.reasons
-        if warn >= self.hi:
-            return WARNING, st.reasons
-        return (NO_BABY if all(l == NO_BABY for l in self.hist) else OK), st.reasons
+    def _push(self, key, t, value):
+        d = self.hist[key]
+        d.append((t, bool(value)))
+        while d and t - d[0][0] > self.keep:
+            d.popleft()
+
+    def _rule(self, key, t):
+        """Updates and returns whether a rule is firing, with hysteresis."""
+        duration = self.windows[key]
+        if t - self.t0 < duration:                       # not enough video seen yet
+            return False
+        window = [v for ts, v in self.hist[key] if t - ts <= duration]
+        share = sum(window) / len(window) if window else 0.0
+        if not self.active[key] and share >= self.on:
+            self.active[key] = True
+        elif self.active[key] and share < self.off:
+            self.active[key] = False
+        return self.active[key]
+
+    def update(self, t, state, face_found=None):
+        """t: seconds. state: FrameState from judge_frame. face_found: True/False, or None without a face model.
+        Returns (level, reasons)."""
+        if self.t0 is None:
+            self.t0 = t
+        baby = state.level != NO_BABY or bool(face_found)
+        self._push("danger", t, state.level == DANGER)
+        self._push("warning", t, state.level in (WARNING, DANGER))
+        self._push("face_missing", t, face_found is False and baby)
+        if state.level == DANGER:
+            self.reasons["danger"] = state.reasons
+        if state.level in (WARNING, DANGER):
+            self.reasons["warning"] = state.reasons
+
+        level, reasons = OK, []
+        if self._rule("danger", t):
+            level, reasons = ALARM, list(self.reasons["danger"])
+        if face_found is not None and self._rule("face_missing", t):
+            level = ALARM
+            reasons.append(f"no face visible for {self.windows['face_missing']:g}s")
+        if self._rule("warning", t) and level == OK:
+            level, reasons = WARNING, list(self.reasons["warning"])
+        if level == OK and not baby:
+            level = NO_BABY
+        return level, reasons

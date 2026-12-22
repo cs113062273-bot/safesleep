@@ -54,13 +54,16 @@ def main():
     parser.add_argument("--split", choices=("val", "test"), default="test")
     parser.add_argument("--device", help="CUDA device number or cpu")
     parser.add_argument("--predictions", type=Path, help="Write the frame judgements as CSV")
+    parser.add_argument("--fallback", action="store_true", help="Keep the COCO person fallback the live app uses")
     args = parser.parse_args()
     cfg = load_config()
     if args.device is not None:
         cfg["device"] = args.device
     clip_device = "cpu" if cfg["device"] == "cpu" else f"cuda:{cfg['device']}"
     # The reference run used the trained detector alone to locate the infant.
-    cfg["models"].pop("fallback_baby_detector", None)
+    if not args.fallback:
+        cfg["models"].pop("fallback_baby_detector", None)
+    cfg["models"].pop("face", None)
     with TemporaryDirectory() as temporary:
         weights = Path(temporary) / "posture_clip.joblib"
         save4(["train"], weights, device=clip_device)

@@ -3,7 +3,8 @@ models:
   posture: models/posture_s/weights/best.pt   # Model A (yolov8s-cls) on the baby crop
   posture_clip: models/posture_clip.joblib      # CLIP ViT-L/14 + logistic regression, averaged with Model A
   objects: models/objects_v2/weights/best.pt   # Model B (yolov8s detect): baby + bed objects
-  fallback_baby_detector: yolov8n.pt           # COCO 'person' if Model B finds no baby
+  face: models/face_baby_det_v5/weights/best.pt  # Model C (yolov8n detect): face + baby; optional, enables the face rule
+  fallback_baby_detector: models/yolov8n.pt    # COCO 'person' if no other model finds the baby
 device: 0                                       # 0 = first GPU, "cpu" otherwise
 imgsz_objects: 640
 imgsz_posture: 256
@@ -11,13 +12,16 @@ imgsz_posture: 256
 thresholds:
   baby_conf: 0.25
   object_conf: 0.30
+  face_conf: 0.25
   stomach_prob: 0.35          # chosen on the validation split
   face_covered_prob: 0.45
   object_near_baby_margin: 0.15   # object box counts as 'on/near baby' if within 15% of baby box size
 
 alarm:
-  window_seconds: 3.0          # temporal smoothing window
-  danger_ratio: 0.6            # alarm if >=60% of frames in the window are dangerous
-  clear_ratio: 0.2             # alarm clears when it drops below 20%
+  danger_seconds: 3.0          # stomach / face covered -> ALARM
+  face_missing_seconds: 5.0    # infant found but no face visible -> ALARM (needs models.face)
+  warning_seconds: 3.0         # hazard object near the infant (or side, below) -> WARNING
+  on_ratio: 0.6                # a rule fires when >= 60% of the frames in its window meet it
+  clear_ratio: 0.2             # and clears when that share drops below 20%
   side_is_warning: false       # treat side sleeping as a WARNING instead of OK
   sound: true
